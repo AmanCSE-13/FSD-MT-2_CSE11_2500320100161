@@ -1,0 +1,136 @@
+{
+  "info": {
+    "name": "Hotel Room Booking Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "roomId", "value": "" },
+    { "key": "customerId", "value": "" },
+    { "key": "bookingId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Rooms",
+      "item": [
+        {
+          "name": "Create Room",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/rooms",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"roomNumber\": \"101\",\n  \"roomType\": \"Deluxe\",\n  \"pricePerNight\": 3500,\n  \"capacity\": 3,\n  \"amenities\": [\"Wi-Fi\", \"AC\", \"TV\"],\n  \"status\": \"Available\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Rooms",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/rooms" }
+        },
+        {
+          "name": "Get Room By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/rooms/{{roomId}}" }
+        },
+        {
+          "name": "Update Room",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/rooms/{{roomId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"pricePerNight\": 3800,\n  \"status\": \"Available\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Room",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/rooms/{{roomId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "Register Customer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/customers",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerName\": \"Aman Kumar\",\n  \"email\": \"aman@example.com\",\n  \"phone\": \"9876543210\",\n  \"address\": \"Delhi, India\",\n  \"idProofType\": \"Aadhaar\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Customers",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/customers" }
+        },
+        {
+          "name": "Get Customer By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/customers/{{customerId}}" }
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/customers/{{customerId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"9123456789\",\n  \"address\": \"Noida, India\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Delete Customer",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/customers/{{customerId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/api/bookings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerId\": \"{{customerId}}\",\n  \"roomId\": \"{{roomId}}\",\n  \"checkInDate\": \"2026-12-20\",\n  \"checkOutDate\": \"2026-12-23\",\n  \"numberOfGuests\": 2\n}"
+            }
+          }
+        },
+        {
+          "name": "Get All Bookings",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings" }
+        },
+        {
+          "name": "Get Booking By ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings/{{bookingId}}" }
+        },
+        {
+          "name": "Get Bookings By Customer ID",
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/bookings/customer/{{customerId}}" }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PUT",
+            "url": "{{baseUrl}}/api/bookings/{{bookingId}}/cancel"
+          }
+        },
+        {
+          "name": "Delete Booking",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/bookings/{{bookingId}}" }
+        }
+      ]
+    }
+  ]
+}
